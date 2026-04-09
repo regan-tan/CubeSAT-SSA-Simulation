@@ -1,0 +1,132 @@
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+  color: #e7eefc;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.playback-panel {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(4, 10, 22, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.playback-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.playback-button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #4f8cff;
+  border-radius: 8px;
+  background: #1f5fe0;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.playback-button:hover {
+  background: #2a67e1;
+}
+
+.playback-button-secondary {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.playback-button-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.playback-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #d2deff;
+}
+
+.playback-field select {
+  height: 32px;
+  min-width: 90px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0 10px;
+  background: rgba(11, 19, 36, 0.95);
+  color: #f2f6ff;
+}
+
+.playback-toggle input {
+  width: 16px;
+  height: 16px;
+}
+
+.playback-slider-row {
+  gap: 12px;
+}
+
+.playback-slider-label {
+  font-size: 13px;
+  color: #d2deff;
+}
+
+.playback-slider-row input[type="range"] {
+  flex: 1;
+}
+
+.playback-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+  color: #d2deff;
+}
+
+/* Hide all built-in viewer UI/overlays so only Earth + ISS are visible. */
+.cesium-viewer-toolbar,
+.cesium-viewer-animationContainer,
+.cesium-viewer-timelineContainer,
+.cesium-viewer-fullscreenContainer,
+.cesium-viewer-navigationContainer,
+.cesium-viewer-bottom {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .playback-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
